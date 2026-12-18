@@ -1,0 +1,157 @@
+<svg viewBox="0 0 1280 800" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+  <!-- Background -->
+  <rect width="1280" height="800" fill="#020617"/>
+
+  <!-- Header -->
+  <rect width="1280" height="52" fill="#0f172a"/>
+  <rect y="52" width="1280" height="1" fill="#1e293b"/>
+  <!-- Logo box -->
+  <rect x="20" y="12" width="28" height="28" rx="7" fill="#4f46e5"/>
+  <text x="34" y="31" fill="white" font-size="14" text-anchor="middle">⊞</text>
+  <text x="58" y="27" fill="white" font-size="13" font-weight="600">RAG System</text>
+  <text x="58" y="41" fill="#64748b" font-size="10">Hybrid Search · Cross-Encoder Reranking · Citations</text>
+  <!-- Status -->
+  <circle cx="1232" cy="26" r="4" fill="#34d399"/>
+  <text x="1242" y="30" fill="#94a3b8" font-size="11">Connected</text>
+
+  <!-- Left sidebar -->
+  <rect x="0" y="53" width="240" height="747" fill="#0f172a"/>
+  <rect x="240" y="53" width="1" height="747" fill="#1e293b"/>
+
+  <!-- Sidebar: Query Options -->
+  <text x="16" y="82" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="1">QUERY OPTIONS</text>
+  <!-- Toggle: Query Rewriting -->
+  <text x="16" y="106" fill="#cbd5e1" font-size="12">Query Rewriting</text>
+  <rect x="186" y="94" width="38" height="20" rx="10" fill="#4f46e5"/>
+  <circle cx="214" cy="104" r="8" fill="white"/>
+  <!-- Toggle: Reranker -->
+  <text x="16" y="130" fill="#cbd5e1" font-size="12">Reranker</text>
+  <rect x="186" y="118" width="38" height="20" rx="10" fill="#4f46e5"/>
+  <circle cx="214" cy="128" r="8" fill="white"/>
+  <!-- Top-K slider -->
+  <text x="16" y="154" fill="#94a3b8" font-size="10">Top-K chunks</text>
+  <rect x="16" y="162" width="208" height="4" rx="2" fill="#1e293b"/>
+  <rect x="16" y="162" width="104" height="4" rx="2" fill="#4f46e5"/>
+  <circle cx="120" cy="164" r="6" fill="#818cf8"/>
+  <text x="16" y="181" fill="#64748b" font-size="10">1</text>
+  <text x="116" y="181" fill="#818cf8" font-size="10">5</text>
+  <text x="216" y="181" fill="#64748b" font-size="10">10</text>
+
+  <line x1="16" y1="196" x2="224" y2="196" stroke="#1e293b"/>
+
+  <!-- Corpus Stats -->
+  <text x="16" y="216" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="1">CORPUS STATS</text>
+  <text x="16" y="236" fill="#94a3b8" font-size="11">Chunks indexed</text>
+  <text x="224" y="236" fill="#e2e8f0" font-size="11" text-anchor="end" font-family="monospace">32</text>
+  <text x="16" y="254" fill="#94a3b8" font-size="11">Sources</text>
+  <text x="224" y="254" fill="#e2e8f0" font-size="11" text-anchor="end" font-family="monospace">2</text>
+  <text x="16" y="272" fill="#94a3b8" font-size="11">BM25 index</text>
+  <text x="224" y="272" fill="#34d399" font-size="11" text-anchor="end">ready</text>
+
+  <line x1="16" y1="286" x2="224" y2="286" stroke="#1e293b"/>
+
+  <!-- Sample Queries -->
+  <text x="16" y="306" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="1">SAMPLE QUERIES</text>
+  <rect x="10" y="314" width="222" height="28" rx="6" fill="#1e293b"/>
+  <text x="18" y="332" fill="#818cf8" font-size="11">What is retrieval-augmented generation?</text>
+  <text x="18" y="358" fill="#64748b" font-size="11">How does hybrid search with RRF work?</text>
+  <text x="18" y="380" fill="#64748b" font-size="11">What algorithms does pgvector support?</text>
+  <text x="18" y="402" fill="#64748b" font-size="11">What metrics evaluate a RAG pipeline?</text>
+  <text x="18" y="424" fill="#64748b" font-size="11">What is the difference between HNSW...</text>
+
+  <!-- Main chat area -->
+  <!-- User message -->
+  <rect x="568" y="80" width="572" height="52" rx="14" fill="#312e81" fill-opacity="0.4"/>
+  <rect x="568" y="80" width="572" height="52" rx="14" fill="none" stroke="#4338ca" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="852" y="110" fill="#e2e8f0" font-size="13" text-anchor="middle">What is retrieval-augmented generation?</text>
+
+  <!-- Assistant response -->
+  <rect x="260" y="150" width="28" height="28" rx="7" fill="#1e293b"/>
+  <rect x="260" y="150" width="28" height="28" rx="7" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="274" y="168" fill="#818cf8" font-size="12" text-anchor="middle">⊟</text>
+
+  <rect x="298" y="145" width="612" height="210" rx="14" fill="#0f172a" fill-opacity="0.8"/>
+  <rect x="298" y="145" width="612" height="210" rx="14" fill="none" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="316" y="171" fill="#e2e8f0" font-size="13">Retrieval-Augmented Generation (RAG) is an architecture that combines</text>
+  <text x="316" y="189" fill="#e2e8f0" font-size="13">a retrieval system with a generative language model </text>
+  <rect x="527" y="176" width="22" height="16" rx="3" fill="#312e81" fill-opacity="0.6"/>
+  <text x="538" y="188" fill="#a5b4fc" font-size="11" text-anchor="middle" font-family="monospace">[1]</text>
+  <text x="551" y="189" fill="#e2e8f0" font-size="13">. Rather than relying solely</text>
+  <text x="316" y="207" fill="#e2e8f0" font-size="13">on parametric knowledge, RAG fetches relevant passages from an external</text>
+  <text x="316" y="225" fill="#e2e8f0" font-size="13">corpus at inference time and conditions generation on those passages </text>
+  <rect x="646" y="212" width="22" height="16" rx="3" fill="#312e81" fill-opacity="0.6"/>
+  <text x="657" y="224" fill="#a5b4fc" font-size="11" text-anchor="middle" font-family="monospace">[1]</text>
+  <text x="316" y="243" fill="#e2e8f0" font-size="13">This dramatically reduces hallucination and allows the system to answer</text>
+  <text x="316" y="261" fill="#e2e8f0" font-size="13">questions about content that postdates the model's training cutoff.</text>
+
+  <line x1="316" y1="276" x2="894" y2="276" stroke="#1e293b"/>
+  <text x="316" y="294" fill="#64748b" font-size="11">Chunks: </text><text x="358" y="294" fill="#94a3b8" font-size="11" font-family="monospace">5</text>
+  <text x="390" y="294" fill="#64748b" font-size="11">In: </text><text x="407" y="294" fill="#94a3b8" font-size="11" font-family="monospace">812</text>
+  <text x="438" y="294" fill="#64748b" font-size="11">tok  Out: </text><text x="488" y="294" fill="#94a3b8" font-size="11" font-family="monospace">143</text>
+  <text x="520" y="294" fill="#64748b" font-size="11">tok  Rewritten: </text>
+  <text x="597" y="294" fill="#818cf8" font-size="11" font-style="italic">Explain the RAG architecture and its benefits for LLM grounding</text>
+
+  <!-- Second Q&A -->
+  <rect x="460" y="380" width="680" height="40" rx="12" fill="#312e81" fill-opacity="0.4"/>
+  <rect x="460" y="380" width="680" height="40" rx="14" fill="none" stroke="#4338ca" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="800" y="405" fill="#e2e8f0" font-size="13" text-anchor="middle">How does hybrid search with Reciprocal Rank Fusion work?</text>
+
+  <rect x="260" y="435" width="28" height="28" rx="7" fill="#1e293b"/>
+  <rect x="260" y="435" width="28" height="28" rx="7" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="274" y="453" fill="#818cf8" font-size="12" text-anchor="middle">⊟</text>
+
+  <rect x="298" y="430" width="612" height="130" rx="14" fill="#0f172a" fill-opacity="0.8"/>
+  <rect x="298" y="430" width="612" height="130" rx="14" fill="none" stroke="#1e293b" stroke-width="1"/>
+  <text x="316" y="456" fill="#e2e8f0" font-size="13">Hybrid search combines sparse retrieval (BM25) with dense vector search.</text>
+  <text x="316" y="474" fill="#e2e8f0" font-size="13">BM25 excels at keyword matching while vector search handles semantic</text>
+  <text x="316" y="492" fill="#e2e8f0" font-size="13">similarity. The results are merged using </text>
+  <text x="316" y="510" fill="#e2e8f0" font-size="13">Reciprocal Rank Fusion (RRF): score(d) = Σ 1/(k + rank_i(d)) where k=60 </text>
+  <rect x="688" y="496" width="22" height="16" rx="3" fill="#312e81" fill-opacity="0.6"/>
+  <text x="699" y="508" fill="#a5b4fc" font-size="11" text-anchor="middle" font-family="monospace">[1]</text>
+  <text x="316" y="528" fill="#e2e8f0" font-size="13">This consistently outperforms weighted linear combination in IR benchmarks.</text>
+
+  <!-- Input box -->
+  <rect x="250" y="728" width="740" height="52" rx="14" fill="#0f172a"/>
+  <rect x="250" y="728" width="740" height="52" rx="14" fill="none" stroke="#4f46e5" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="270" y="759" fill="#475569" font-size="13">Ask a question about your documents…</text>
+  <rect x="952" y="738" width="30" height="30" rx="8" fill="#4f46e5"/>
+  <text x="967" y="758" fill="white" font-size="14" text-anchor="middle">↑</text>
+
+  <!-- Right sources panel -->
+  <rect x="920" y="53" width="360" height="747" fill="#0f172a"/>
+  <rect x="920" y="53" width="1" height="747" fill="#1e293b"/>
+  <text x="936" y="82" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="1">RETRIEVED SOURCES</text>
+
+  <!-- Source card 1 -->
+  <rect x="930" y="92" width="336" height="110" rx="8" fill="#0d1526"/>
+  <rect x="930" y="92" width="336" height="110" rx="8" fill="none" stroke="#1e293b" stroke-width="1"/>
+  <text x="946" y="112" fill="#818cf8" font-size="11" font-family="monospace">[1]</text>
+  <text x="1240" y="112" fill="#64748b" font-size="10" text-anchor="end">retrieval_augmented_generation.md</text>
+  <text x="946" y="128" fill="#94a3b8" font-size="11">Retrieval-Augmented Generation (RAG) is an architecture</text>
+  <text x="946" y="143" fill="#94a3b8" font-size="11">that combines a retrieval system with a generative LLM.</text>
+  <text x="946" y="158" fill="#94a3b8" font-size="11">Rather than relying on parametric knowledge, RAG fetches</text>
+  <text x="946" y="173" fill="#94a3b8" font-size="11">relevant passages from an external corpus at query time…</text>
+  <text x="946" y="192" fill="#475569" font-size="10">score: </text><text x="978" y="192" fill="#94a3b8" font-size="10" font-family="monospace">0.847</text>
+
+  <!-- Source card 2 -->
+  <rect x="930" y="210" width="336" height="110" rx="8" fill="#0d1526"/>
+  <rect x="930" y="210" width="336" height="110" rx="8" fill="none" stroke="#1e293b" stroke-width="1"/>
+  <text x="946" y="230" fill="#818cf8" font-size="11" font-family="monospace">[2]</text>
+  <text x="1240" y="230" fill="#64748b" font-size="10" text-anchor="end">retrieval_augmented_generation.md</text>
+  <text x="946" y="246" fill="#94a3b8" font-size="11">The canonical RAG pipeline has three stages: (1) indexing,</text>
+  <text x="946" y="261" fill="#94a3b8" font-size="11">where documents are chunked and embedded into a vector</text>
+  <text x="946" y="276" fill="#94a3b8" font-size="11">store; (2) retrieval, where the user query is used to fetch</text>
+  <text x="946" y="291" fill="#94a3b8" font-size="11">the most relevant chunks; (3) generation...</text>
+  <text x="946" y="310" fill="#475569" font-size="10">score: </text><text x="978" y="310" fill="#94a3b8" font-size="10" font-family="monospace">0.731</text>
+
+  <!-- Source card 3 -->
+  <rect x="930" y="328" width="336" height="90" rx="8" fill="#0d1526"/>
+  <rect x="930" y="328" width="336" height="90" rx="8" fill="none" stroke="#1e293b" stroke-width="1"/>
+  <text x="946" y="348" fill="#818cf8" font-size="11" font-family="monospace">[3]</text>
+  <text x="1240" y="348" fill="#64748b" font-size="10" text-anchor="end">retrieval_augmented_generation.md</text>
+  <text x="946" y="364" fill="#94a3b8" font-size="11">Dense retrieval embeds both queries and documents with a</text>
+  <text x="946" y="379" fill="#94a3b8" font-size="11">neural encoder and measures cosine similarity. Because the</text>
+  <text x="946" y="394" fill="#94a3b8" font-size="11">encoder maps semantically equivalent phrases to nearby...</text>
+  <text x="946" y="410" fill="#475569" font-size="10">score: </text><text x="978" y="410" fill="#94a3b8" font-size="10" font-family="monospace">0.618</text>
+</svg>

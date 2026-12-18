@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+    .citation { @apply bg-indigo-500/20 text-indigo-300 rounded px-1 text-xs font-mono cursor-help; }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+    .typing::after { content: '▌'; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 px-6 py-3 flex items-center justify-between flex-shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+        <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-semibold text-sm text-white">RAG System</h1>
+        <p class="text-xs text-slate-500">Hybrid Search · Cross-Encoder Reranking · Citations</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div id="status-dot" class="w-2 h-2 rounded-full bg-slate-600"></div>
+      <span id="status-text" class="text-xs text-slate-500">Connecting…</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- Left sidebar: settings + stats -->
+    <aside class="w-64 border-r border-slate-800 flex flex-col flex-shrink-0 overflow-y-auto">
+      <div class="p-4 border-b border-slate-800">
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Query Options</h2>
+        <label class="flex items-center justify-between mb-2 cursor-pointer">
+          <span class="text-sm text-slate-300">Query Rewriting</span>
+          <div class="relative">
+            <input type="checkbox" id="opt-rewrite" class="sr-only peer" checked />
+            <div class="w-9 h-5 bg-slate-700 peer-checked:bg-indigo-600 rounded-full transition-colors"></div>
+            <div class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-4"></div>
+          </div>
+        </label>
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-sm text-slate-300">Reranker</span>
+          <div class="relative">
+            <input type="checkbox" id="opt-rerank" class="sr-only peer" checked />
+            <div class="w-9 h-5 bg-slate-700 peer-checked:bg-indigo-600 rounded-full transition-colors"></div>
+            <div class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-4"></div>
+          </div>
+        </label>
+        <div class="mt-3">
+          <label class="text-xs text-slate-400 block mb-1">Top-K chunks</label>
+          <input type="range" id="opt-topk" min="1" max="10" value="5" class="w-full accent-indigo-500" />
+          <div class="flex justify-between text-xs text-slate-500 mt-1">
+            <span>1</span><span id="topk-val" class="text-indigo-400 font-mono">5</span><span>10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-b border-slate-800">
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Corpus Stats</h2>
+        <div id="stats-panel" class="space-y-2 text-xs text-slate-400">
+          <div class="flex justify-between"><span>Chunks indexed</span><span id="stat-chunks" class="text-slate-300 font-mono">—</span></div>
+          <div class="flex justify-between"><span>Sources</span><span id="stat-sources" class="text-slate-300 font-mono">—</span></div>
+          <div class="flex justify-between"><span>BM25 index</span><span id="stat-bm25" class="text-slate-300">—</span></div>
+        </div>
+      </div>
+
+      <div class="p-4 flex-1">
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Sample Queries</h2>
+        <div class="space-y-1.5">
+          <button onclick="setQuery(this)" class="w-full text-left text-xs text-slate-400 hover:text-indigo-300 hover:bg-slate-800/50 p-2 rounded transition-colors">
+            What is retrieval-augmented generation?
+          </button>
+          <button onclick="setQuery(this)" class="w-full text-left text-xs text-slate-400 hover:text-indigo-300 hover:bg-slate-800/50 p-2 rounded transition-colors">
+            How does hybrid search with RRF work?
+          </button>
+          <button onclick="setQuery(this)" class="w-full text-left text-xs text-slate-400 hover:text-indigo-300 hover:bg-slate-800/50 p-2 rounded transition-colors">
+            What indexing algorithms does pgvector support?
+          </button>
+          <button onclick="setQuery(this)" class="w-full text-left text-xs text-slate-400 hover:text-indigo-300 hover:bg-slate-800/50 p-2 rounded transition-colors">
+            What metrics evaluate a RAG pipeline?
+          </button>
+          <button onclick="setQuery(this)" class="w-full text-left text-xs text-slate-400 hover:text-indigo-300 hover:bg-slate-800/50 p-2 rounded transition-colors">
+            What is the difference between HNSW and IVFFlat?
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+
+      <!-- Chat history -->
+      <div id="chat" class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div class="text-center py-16">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+          <h2 class="text-lg font-medium text-slate-300 mb-2">Ask anything about your documents</h2>
+          <p class="text-sm text-slate-500 max-w-sm mx-auto">Answers are grounded in your corpus with inline citations. Every claim links back to a source.</p>
+        </div>
+      </div>
+
+      <!-- Input area -->
+      <div class="border-t border-slate-800 p-4 flex-shrink-0">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex gap-3 items-end bg-slate-900 border border-slate-700 rounded-xl p-3 focus-within:border-indigo-500/60 transition-colors">
+            <textarea id="query-input" rows="1"
+              class="flex-1 bg-transparent text-sm text-slate-200 placeholder-slate-500 resize-none outline-none max-h-32"
+              placeholder="Ask a question about your documents…"
+              onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+            <button id="send-btn" onclick="submitQuery()"
+              class="flex-shrink-0 w-9 h-9 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-700 disabled:cursor-not-allowed flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+              </svg>
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 text-center mt-2">Answers are grounded in retrieved documents only · Enter to send · Shift+Enter for newline</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right panel: sources -->
+    <aside id="sources-panel" class="w-72 border-l border-slate-800 flex-shrink-0 overflow-y-auto hidden">
+      <div class="p-4 border-b border-slate-800">
+        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Retrieved Sources</h2>
+      </div>
+      <div id="sources-list" class="p-3 space-y-2"></div>
+    </aside>
+
+  </div>
+
+  <script>
+    const API = 'http://localhost:8000';
+    let loading = false;
+
+    // Status check
+    async function checkHealth() {
+      try {
+        const r = await fetch(`${API}/health`);
+        if (r.ok) {
+          document.getElementById('status-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+          document.getElementById('status-text').textContent = 'Connected';
+          loadStats();
+        }
+      } catch {
+        document.getElementById('status-dot').className = 'w-2 h-2 rounded-full bg-red-500';
+        document.getElementById('status-text').textContent = 'API offline';
+      }
+    }
+
+    async function loadStats() {
+      try {
+        const r = await fetch(`${API}/stats`);
+        const d = await r.json();
+        document.getElementById('stat-chunks').textContent = d.total_chunks.toLocaleString();
+        document.getElementById('stat-sources').textContent = d.total_sources;
+        document.getElementById('stat-bm25').innerHTML = d.bm25_indexed
+          ? '<span class="text-emerald-400">ready</span>'
+          : '<span class="text-amber-400">building</span>';
+      } catch {}
+    }
+
+    document.getElementById('opt-topk').addEventListener('input', e => {
+      document.getElementById('topk-val').textContent = e.target.value;
+    });
+
+    function setQuery(btn) {
+      document.getElementById('query-input').value = btn.textContent.trim();
+      autoResize(document.getElementById('query-input'));
+      document.getElementById('query-input').focus();
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 128) + 'px';
+    }
+
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitQuery(); }
+    }
+
+    function appendMessage(role, html, meta = null) {
+      const chat = document.getElementById('chat');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'fade-in max-w-3xl mx-auto';
+
+      if (role === 'user') {
+        wrapper.innerHTML = `
+          <div class="flex justify-end">
+            <div class="bg-indigo-600/20 border border-indigo-500/30 rounded-2xl rounded-tr-sm px-4 py-3 max-w-xl">
+              <p class="text-sm text-slate-200">${html}</p>
+            </div>
+          </div>`;
+      } else {
+        const metaHtml = meta ? `
+          <div class="flex gap-4 mt-3 pt-3 border-t border-slate-700/50 text-xs text-slate-500">
+            <span>Chunks: <span class="text-slate-300 font-mono">${meta.num_retrieved}</span></span>
+            <span>In: <span class="text-slate-300 font-mono">${meta.usage?.input_tokens ?? '?'}</span> tok</span>
+            <span>Out: <span class="text-slate-300 font-mono">${meta.usage?.output_tokens ?? '?'}</span> tok</span>
+            ${meta.rewritten_query ? `<span class="truncate max-w-xs">Rewritten: <span class="text-indigo-400 italic">${meta.rewritten_query}</span></span>` : ''}
+          </div>` : '';
+
+        wrapper.innerHTML = `
+          <div class="flex gap-3">
+            <div class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+            <div class="flex-1 bg-slate-900/60 border border-slate-800 rounded-2xl rounded-tl-sm px-4 py-3">
+              <div class="text-sm text-slate-200 leading-relaxed answer-text">${html}</div>
+              ${metaHtml}
+            </div>
+          </div>`;
+      }
+      chat.appendChild(wrapper);
+      chat.scrollTop = chat.scrollHeight;
+      return wrapper;
+    }
+
+    function formatAnswer(text) {
+      return text
+        .replace(/\[(\d+)\]/g, '<span class="citation" title="Source $1">[$1]</span>')
+        .replace(/\n\n/g, '</p><p class="mt-2">')
+        .replace(/\n/g, '<br>');
+    }
+
+    function renderSources(docs) {
+      const panel = document.getElementById('sources-panel');
+      const list = document.getElementById('sources-list');
+      panel.classList.remove('hidden');
+      list.innerHTML = docs.map((d, i) => `
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-mono text-indigo-400">[${i + 1}]</span>
+            <span class="text-xs text-slate-500 truncate max-w-[140px]">${d.source}</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed line-clamp-4">${d.content}</p>
+          ${d.rerank_score !== undefined ? `<div class="mt-1.5 text-xs text-slate-600">score: <span class="text-slate-400 mono">${d.rerank_score.toFixed(3)}</span></div>` : ''}
+        </div>`).join('');
+    }
+
+    async function submitQuery() {
+      if (loading) return;
+      const input = document.getElementById('query-input');
+      const q = input.value.trim();
+      if (!q) return;
+
+      input.value = '';
+      autoResize(input);
+      appendMessage('user', q);
+
+      loading = true;
+      document.getElementById('send-btn').disabled = true;
+      const placeholder = appendMessage('assistant', '<span class="typing text-slate-400 text-sm">Retrieving</span>');
+
+      try {
+        const res = await fetch(`${API}/query`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query: q,
+            top_k: parseInt(document.getElementById('opt-topk').value),
+            rewrite_query: document.getElementById('opt-rewrite').checked,
+            use_reranker: document.getElementById('opt-rerank').checked,
+          }),
+        });
+
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+
+        placeholder.querySelector('.answer-text').innerHTML = `<p>${formatAnswer(data.answer)}</p>`;
+        placeholder.querySelector('.answer-text').closest('.bg-slate-900\\/60').innerHTML =
+          placeholder.querySelector('.bg-slate-900\\/60').innerHTML
+            .replace('<span class="typing text-slate-400 text-sm">Retrieving</span>', `<p>${formatAnswer(data.answer)}</p>`);
+
+        // Re-render properly
+        placeholder.remove();
+        appendMessage('assistant', `<p>${formatAnswer(data.answer)}</p>`, data);
+
+        if (data.documents?.length) renderSources(data.documents);
+      } catch (err) {
+        placeholder.remove();
+        appendMessage('assistant', `<span class="text-red-400">Error: ${err.message}</span>`);
+      } finally {
+        loading = false;
+        document.getElementById('send-btn').disabled = false;
+      }
+    }
+
+    checkHealth();
+    setInterval(checkHealth, 10000);
+  </script>
+</body>
+</html>

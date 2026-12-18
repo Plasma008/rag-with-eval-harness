@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is retrieval-augmented generation and why is it useful?",
+    "golden_answer": "RAG combines a retrieval system with a generative LLM to ground responses in a document corpus, reducing hallucinations.",
+    "golden_sources": ["retrieval_augmented_generation.md"]
+  },
+  {
+    "question": "What is the difference between dense and sparse retrieval?",
+    "golden_answer": "Dense retrieval uses vector embeddings for semantic similarity; sparse retrieval uses term-frequency methods like BM25.",
+    "golden_sources": ["retrieval_augmented_generation.md"]
+  },
+  {
+    "question": "How does Reciprocal Rank Fusion combine multiple retrieval results?",
+    "golden_answer": "RRF assigns each document a score of 1/(k + rank) across retrieval lists and sums them to produce a merged ranking.",
+    "golden_sources": ["retrieval_augmented_generation.md"]
+  },
+  {
+    "question": "What is a cross-encoder reranker and how does it differ from a bi-encoder?",
+    "golden_answer": "A cross-encoder takes a query-document pair as input and produces a relevance score; a bi-encoder embeds them separately and computes similarity.",
+    "golden_sources": ["retrieval_augmented_generation.md"]
+  },
+  {
+    "question": "What is pgvector and how is it used for vector search in Postgres?",
+    "golden_answer": "pgvector is a Postgres extension that adds a VECTOR type and approximate nearest-neighbour indexes (IVFFlat, HNSW) for similarity search.",
+    "golden_sources": ["vector_databases.md"]
+  },
+  {
+    "question": "What indexing algorithms does pgvector support?",
+    "golden_answer": "pgvector supports IVFFlat (inverted file with flat quantization) and HNSW (hierarchical navigable small world) for ANN search.",
+    "golden_sources": ["vector_databases.md"]
+  },
+  {
+    "question": "How should chunk size and overlap be chosen for a RAG pipeline?",
+    "golden_answer": "Chunk size should match the typical length of a self-contained fact; overlap preserves context at boundaries to avoid splitting important sentences.",
+    "golden_sources": ["retrieval_augmented_generation.md"]
+  },
+  {
+    "question": "What metrics are used to evaluate a RAG pipeline?",
+    "golden_answer": "Common metrics are retrieval Recall@k, answer faithfulness (claims grounded in context), and answer relevancy (how well the answer addresses the question).",
+    "golden_sources": ["retrieval_augmented_generation.md"]
+  },
+  {
+    "question": "What is query rewriting in a RAG system?",
+    "golden_answer": "Query rewriting uses an LLM to expand or clarify the user query before retrieval, improving recall by bridging vocabulary mismatches.",
+    "golden_sources": ["retrieval_augmented_generation.md"]
+  },
+  {
+    "question": "What are the trade-offs of using HNSW versus IVFFlat in a vector database?",
+    "golden_answer": "HNSW offers better recall and faster query time but uses more memory; IVFFlat is cheaper to build and store but requires a training pass and can be less accurate.",
+    "golden_sources": ["vector_databases.md"]
+  }
+]
